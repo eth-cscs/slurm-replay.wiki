@@ -39,6 +39,7 @@ python ./create_group_passwd.py -passwd output.trace_passwd -group output.trace_
 ```
 will generate `my_new_etc_group` and `my_new_etc_passwd` from the files created from the previous step.
 This new files will be used when instantiating the container.
+
 Note that job names, users and groups are anonymised to `jobJOBID`, `userUID` and `acctGID` respectively.
 
 
