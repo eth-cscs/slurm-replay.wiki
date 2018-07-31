@@ -2,7 +2,45 @@
 
 ## Building a Slurm-Replay container
 
-## Creating a trace from a Slurm database
+## Creating a workload from a Slurm database
+
+There is several step to create a workload of jobs from Slurm:
+1. Create a file with job dependencies and usage of the submission option `switch`
+2. Create a workload from the aforementioned file a Slurm database
+3. Derive `/etc/passwd` and `/etc/group` from the workload
+
+
+* The list of job dependencies and switch option has the following format:
+```
+jobid|dependency|switch|
+
+6648808|afterany:6648804||
+6650372|afterok:6650371||
+6650473|afterok:6645906|1|
+6650768|afterok:6646046|1|
+6650896||1|
+```
+A python script `extractlog.py` can be used to obtain such information from an ElasticSearch service which contains all logs of job submitted on a HPC system. Please look into the script to set it up.
+
+* To obtain a trace of jobs from a Slurm database one need to use the program `trace_builder_mysql`.
+This program will connect to the remote or local database to extract the data.
+For instance:
+```
+./trace_builder_mysql -p my_password -u my_user -s '2018-01-01 01:00:00' -e '2018-01-01 01:30:00' \
+ -d slurmdbd_prod -h my_db_host -P my_port -c my_cluster -f output.trace -x dependency_switch.txt
+```
+will connect to the `my_db_host` on port `my_port` using the credential `my_user` and `my_password` for the database `slurmdbd_prod`. Data will be extracted for the Slurm cluster `my_cluster` between `2018-01-01 01:00:00` and `2018-01-01 01:30:00` using the dependency and switch provided by the file `dependency_switch.txt`
+Output is written in `output.trace`, two extra files are also written: `output.trace_group` and `output.trace_passwd` which are used in the next step to generate `/etc/group` and `/etc/passwd`.
+
+* Generating `/etc/group` and `/etc/passwd`:
+To be able to launch jobs, Slurm impersonate the users and therefore the users should be created inside the container. To avoid creating thousands of users and groups, we change `/etc/passwd` and `/etc/group` inside the container by mount binding generated `/etc/passwd` and `/etc/group` from the workload.
+```
+python ./create_group_passwd.py -passwd output.trace_passwd -group output.trace_group -name my_new
+```
+will generate `my_new_etc_group` and `my_new_etc_passwd` from the files created from the previous step.
+This new files will be used when instantiating the container.
+Note that job names, users and groups are anonymised to `jobJOBID`, `userUID` and `acctGID` respectively.
+
 
 ## Configuring Slurm inside Slurm-Replay
 
