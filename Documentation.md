@@ -113,3 +113,5 @@ To start the replay you need to execute the script `start_replay.sh`:
 ./start_replay.sh -w /replayuser/data/my_workload -r 0.05 -n my_experiment
 ```
 with `my_workload` being the workload located in the data directory, `-r` provides the inverse of the frequency of  the clock used inside the replay (a value of 0.05 means 0.05 replay seconds for 1 second, 20x faster) and `-n` the name of your experiment.
+
+For a step by step example please refer to [here](https://github.com/eth-cscs/slurm-replay/wiki/example)
