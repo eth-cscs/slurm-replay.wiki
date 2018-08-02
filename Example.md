@@ -84,7 +84,8 @@ $ wget https://download.schedmd.com/slurm/slurm-17.02.9.tar.bz2
 ```
 * build the container and provide a tag, here `mmxcscs/slurm-replay:replayuser_slurm-17.02.9`
 ```
-docker build -t mmxcscs/slurm-replay:replayuser_slurm-17.02.9 --build-arg SLURM_VERSION=17.02.9 .
+docker build -t mmxcscs/slurm-replay:replayuser_slurm-17.02.9 \
+             --build-arg SLURM_VERSION=17.02.9 .
 ```
 * start the container using Docker, provide mounting point for the data directory, `passed` and `group` file
 ```
