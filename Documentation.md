@@ -97,3 +97,19 @@ tres_table user_table <cluster>_assoc_table > slurmdb_tbl_slurm-${SLURM_VERSION}
 The obtained file `slurmdb_tbl_slurm-${SLURM_VERSION}.sql` should be placed in the data directory.
 
 ## Starting a replay experiment
+
+* start the container by using:
+```
+docker run --rm -it -v /my_dir/slurm-replay/data:/replayuser/data \
+           --volume /my_dir/slurm-replay/data/new_passwd:/etc/passwd \
+           --volume /my_dir/slurm-replay/data/new_group:/etc/group \
+           cscs/slurm-replay:replayuser_slurm-17.02.9
+```
+where the in that case the replay user is `replayuser`, the data directory that contains the configuration is located at `/my_dir/slurm-replay/data` and the `passed` and `group` files are `/my_dir/slurm-replay/data/new_passwd` and `/my_dir/slurm-replay/data/new_group`.
+
+Once the container has started you will get a shell inside the container.
+To start the replay you need to execute the script `start_replay.sh`:
+```
+./start_replay.sh -w /replayuser/data/my_workload -r 0.05 -n my_experiment
+```
+with `my_workload` being the workload located in the data directory, `-r` provides the inverse of the frequency of  the clock used inside the replay (a value of 0.05 means 0.05 replay seconds for 1 second, 20x faster) and `-n` the name of your experiment.
