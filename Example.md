@@ -13,14 +13,18 @@ $ python ./extractlog.py > daint_jobdependency.txt
 ```
   * create the workload
 ```
-$ submitter/./trace_builder_mysql -p XXX -u YYY -s '2018-01-01 01:00:00' -e '2018-01-01 01:30:00' \
-                      -d slurmZZZ -h AAA.BBB.com -P 1234 -c daint -x daint_jobdependency.txt \
-                      -f daint.20180101T010000_20170101T013000.trace 
+$ submitter/./trace_builder_mysql \
+              -p XXX -u YYY -s '2018-01-01 01:00:00' \
+              -e '2018-01-01 01:30:00' -d slurmZZZ \
+              -h AAA.BBB.com -P 1234 -c daint -x daint_jobdependency.txt \
+              -f daint.20180101T010000_20170101T013000.trace 
 ```
   * create the `passwd` and `group` file
 ```
-$ python ./create_group_passwd.py -passwd daint.20180101T010000_20170101T013000.trace_passwd \
-       -group daint.20180101T010000_20170101T013000.trace_group -n daint.20180101T010000_20170101T013000
+$ python ./create_group_passwd.py \
+           -passwd daint.20180101T010000_20170101T013000.trace_passwd \
+           -group daint.20180101T010000_20170101T013000.trace_group \
+           -n daint.20180101T010000_20170101T013000
 ```
  * copy the relevant files to the data directory
 ```
@@ -33,13 +37,15 @@ $ mv daint.20180101T010000_20170101T013000_etc_group ../data
 
 * generate a dump of the database production
 ```
-mysqldump -u XXX -p -P 1234 -h AAA.BBB.com slurmZZZ acct_table acct_coord_table qos_table tres_table user_table daint_assoc_table > slurmdb_tbl_slurm-17.02.9.sql
+mysqldump -u XXX -p -P 1234 -h AAA.BBB.com slurmZZZ \
+  acct_table acct_coord_table qos_table tres_table \
+  user_table daint_assoc_table > slurmdb_tbl_slurm-17.02.9.sql
 ```
 * clone you repo containing the Slurm configuration in the data directory
 ```
 $ git clone https://XXXX ../data/slurmcfg
 $ ls ../data/slurmcfg/*.conf
-slurmcfg/gres.conf         slurmcfg/slurm.conf        slurmcfg/slurmdbd.conf     slurmcfg/topology.conf
+slurmcfg/gres.conf   slurmcfg/slurm.conf   slurmcfg/slurmdbd.conf   slurmcfg/topology.conf
 ```
  * copy the relevant files to the data directory
 ```
