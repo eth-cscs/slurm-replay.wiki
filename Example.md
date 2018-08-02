@@ -54,7 +54,7 @@ $ echo '# scontrol update partition=large maxnodes=7000 minnodes=500' \
       > ../data/extra_command_slurm.sh && chmod +x ../data/extra_command_slurm.sh
 ```
 
-# Check the data repository contains everything
+# Check that the data repository contains everything
 
 The data repo should look like:
 ```
@@ -68,7 +68,7 @@ slurmcfg
 slurmdb_tbl_slurm-17.02.9.sql
 ```
 
-# Build the container
+# Build and start the container
 * copy the Slurm archive to the root of the git repo (where the file Dockerfile is)
 ```
 $ wget https://download.schedmd.com/slurm/slurm-17.02.9.tar.bz2
@@ -79,9 +79,25 @@ docker build -t mmxcscs/slurm-replay:replayuser_slurm-17.02.9 --build-arg SLURM_
 ```
 * start the container using Docker, provide mounting point for the data directory, `passed` and `group` file
 ```
+docker run --rm -it --volume /mydir/data:/replayuser/data \
+           --volume /mydir/data/daint.20180101T010000_20170101T013000_etc_passwd:/etc/passwd \
+           --volume /mydir/data/daint.20180101T010000_20170101T013000_etc_group:/etc/group \
+           mmxcscs/slurm-replay:replayuser_slurm-17.02.9
 ```
 * start the container using Shifter, some directories require to be temporary writable
 ```
+shifter run --writable-volatile=/replayuser/slurmR/log \
+            --writable-volatile=/replayuser/slurmR/etc \
+            --writable-volatile=/replayuser/var \
+            --writable-volatile=/replayuser/var/lib \
+            --writable-volatile=/replayuser/run \
+            --writable-volatile=/replayuser/run/mysqld \
+            --writable-volatile=/replayuser/tmp \
+            --writable-volatile=/replayuser/slurm-replay/submitter \
+            --mount=source=/mydir/data/daint.20180101T010000_20170101T013000_etc_passwd,destination=/etc/passwd,type=bind \
+            --mount=source=/mydir/data/daint.20180101T010000_20170101T013000_etc_group,destination=/etc/group,type=bind \
+            --mount=source=/mydir/data,destination=/replayuser/data,type=bind \
+            mmxcscs/slurm-replay:replayuser_slurm-17.02.9 /bin/bash
 ```
 
 # Start an experiment (from inside the container)
