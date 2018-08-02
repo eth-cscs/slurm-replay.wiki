@@ -44,8 +44,11 @@ mysqldump -u XXX -p -P 1234 -h AAA.BBB.com slurmZZZ \
 * clone you repo containing the Slurm configuration in the data directory
 ```
 $ git clone https://XXXX ../data/slurmcfg
-$ ls ../data/slurmcfg/*.conf
-slurmcfg/gres.conf   slurmcfg/slurm.conf   slurmcfg/slurmdbd.conf   slurmcfg/topology.conf
+$ ls -1 ../data/slurmcfg/*.conf
+slurmcfg/gres.conf
+slurmcfg/slurm.conf
+slurmcfg/slurmdbd.conf
+slurmcfg/topology.conf
 ```
  * copy the relevant files to the data directory
 ```
