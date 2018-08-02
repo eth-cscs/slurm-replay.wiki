@@ -2,6 +2,23 @@
 
 ## Building a Slurm-Replay container
 
+Before to be able to build the container, an archive containing Slurm with the appropriate version should be located at the same directory as the Dockerfile (the root directory of the git repo)
+
+One should define a Slurm user and a Slurm version to use, those, being arguments when building the container. 
+
+Example:
+```
+$ ls
+Dockerfile            README.md             configure_slurm.sh    distime               patch  
+start_replay.sh       start_slurmdbd.sh     template.script.      LICENSE               TODO.md
+daint_depend.txt      extractlog.py         slurm-17.02.9.tar.bz2 start_slurm.sh        submitter
+tools
+
+$ docker build -t mmxcscs/slurm-replay:maximem_slurm-17.02.9 \ 
+  --build-arg REPLAY_USER=maximem SLURM_VERSION=17.02.9 .
+```
+
+
 ## Creating a workload from a Slurm database
 
 There are several steps to create a workload of jobs from Slurm:
