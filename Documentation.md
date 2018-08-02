@@ -4,13 +4,13 @@
 
 Before to be able to build the container, an archive containing Slurm with the appropriate version should be located at the same directory as the Dockerfile (the root directory of the git repo)
 
-One should define a Slurm user and a Slurm version to use, those, being arguments when building the container. 
+One should define a Slurm user and a Slurm version, those, being arguments when building the container. 
 
 Example:
 ```
 $ ls
 Dockerfile            README.md             configure_slurm.sh    distime               patch  
-start_replay.sh       start_slurmdbd.sh     template.script.      LICENSE               TODO.md
+start_replay.sh       start_slurmdbd.sh     template.script       LICENSE               TODO.md
 daint_depend.txt      extractlog.py         slurm-17.02.9.tar.bz2 start_slurm.sh        submitter
 tools
 
@@ -21,6 +21,11 @@ $ docker build -t mmxcscs/slurm-replay:maximem_slurm-17.02.9 \
 Note about the container:
 * `sudo` is not enabled inside the container, HPC-aware container technology does not allow to be root inside the container for security reason
 * the replay user will be the user that will start the replay, however, on an HPC-aware container technology such user is the user starting the job launching the replay
+
+To be able to provide configuration information to Slurm outside of the container, an external directory will be bind mounted inside the container to `/${REPLAY_USER}/data`.
+The scripts of Slurm-Replay assume that configuration files are located inside that directory. 
+Such directory can also include other data such as the workload.
+We refer to this directory as the data directory.
 
 
 ## Creating a workload from a Slurm database
@@ -68,6 +73,27 @@ This new files will be used when instantiating the container.
 
 Note that job names, users and groups are anonymised to `jobJOBID`, `userUID` and `acctGID` respectively.
 
-## Configuring Slurm inside Slurm-Replay
+## Configuring Slurm and Slurmdb used by Slurm-Replay
+
+The Slurm instance inside Slurm-Replay should have its configuration files outside of the container.
+Slurm configuration files are expected to be inside an sub-directory in the data directory named `slurmcfg`, this directory should include: `slurm.conf`, `slurmdbd.conf`, `gres.conf` and `topology.conf`.
+The data directory will be mounted inside the container.
+When the replay starts it will copy the configuration files and edit them to configure mandatory Slurm options and disable useless ones.
+Configuration files are expected to be inside a git repository, git will checkout the proper revision matching the starting date of the workload.
+
+An extra configuration could be made by creating the file `extra_configure_slurm.sh`.
+That file should be in the data directory and therefore outside the container.
+
+Once Slurm daemons are running one can execute extra commands by creating the file `extra_command_slurm.sh`.
+Like for the previous file, that file should be in the data directory and therefore outside the container.
+
+
+The Slurm database used by Slurm-Replay will be pre-filled from some data obtained from the production Slurm database.
+A dump of the production database should be made using the following command:
+```
+mysqldump -u <user> -p <password> acct_table acct_coord_table qos_table \
+tres_table user_table <cluster>_assoc_table > slurmdb_tbl_slurm-${SLURM_VERSION}.sql
+```
+The obtained file `slurmdb_tbl_slurm-${SLURM_VERSION}.sql` should be placed in the data directory.
 
 ## Starting a replay experiment
