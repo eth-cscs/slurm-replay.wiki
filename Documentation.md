@@ -18,6 +18,10 @@ $ docker build -t mmxcscs/slurm-replay:maximem_slurm-17.02.9 \
   --build-arg REPLAY_USER=maximem SLURM_VERSION=17.02.9 .
 ```
 
+Note about the container:
+* `sudo` is not enabled inside the container, HPC-aware container technology does not allow to be root inside the container for security reason
+* the replay user will be the user that will start the replay, however, on an HPC-aware container technology such user is the user starting the job launching the replay
+
 
 ## Creating a workload from a Slurm database
 
