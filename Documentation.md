@@ -73,7 +73,7 @@ will generate `my_new_etc_group` and `my_new_etc_passwd`.
 This new files will be used when instantiating the container.
 If you used a custom Replay User which is not already a user inside the workload, you need to specify it `-replayuser`, to make it available in the container.
 
-Note that job names, users and groups are anonymised to `jobJOBID`, `userUID` and `acctGID` respectively.
+Note that job names, users and groups are not anonymised, to do it one will require to change the Slurm database.
 
 ## Configuring Slurm and Slurmdb used by Slurm-Replay
 
