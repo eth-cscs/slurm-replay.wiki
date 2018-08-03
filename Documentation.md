@@ -66,10 +66,12 @@ To be able to launch jobs, Slurm impersonate the users that had submitted the jo
 Therefore, the users should exist inside the container.
 To avoid creating thousands of users and groups, we change `/etc/passwd` and `/etc/group` inside the container by mount binding the generated `passwd` and `group` files from the workload.
 ```
-python ./create_group_passwd.py -passwd output.trace_passwd -group output.trace_group -name my_new
+python ./create_group_passwd.py -passwd output.trace_passwd \
+                                -group output.trace_group -name my_new
 ```
 will generate `my_new_etc_group` and `my_new_etc_passwd`.
 This new files will be used when instantiating the container.
+If you used a custom Replay User which is not already a user inside the workload, you need to specify it `-replayuser`, to make it available in the container.
 
 Note that job names, users and groups are anonymised to `jobJOBID`, `userUID` and `acctGID` respectively.
 
