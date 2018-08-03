@@ -119,7 +119,26 @@ shifter run --writable-volatile=/replayuser/slurmR/log \
 ```
 * output is:
 ```
+Preset=1 - Preset jobs (priority=1, hostlist=0, reservation=1, node_controller=1)
+current date: Fri Aug  3 17:25:56 CEST 2018
+Set time to 2017-12-31 23:55:00
+Slurm configuration from git:
+HEAD is now at XXX YYY ZZZ
+Starting mysql... done.
+Starting slurmdbd... done.
+Populating database... done.
+Starting slurmctld and slurmd... done.
+Slurm is configured and ready:
 
+PARTITION AVAIL  TIMELIMIT   NODES(A/I/O/T)  NODELIST
+XXX YYY ZZZZ
+Start submitter and node controller... Submitter using no special option ...done.
+Replay tentative ending time is Fri Aug  3 18:39:39 CEST 2018
+Clock: njobs=583 start='2017-12-31 23:55:00', end='2018-01-02 00:01:25', duration=86785[s], rate=0.05000[s] for 1 replayed second
+```
+
+when the run is over you get this extra output:
+```
 ```
 
 * the result is written in a workload file
