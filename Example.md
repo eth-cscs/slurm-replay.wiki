@@ -114,7 +114,7 @@ shifter run --writable-volatile=/replayuser/slurmR/log \
 * initiate one experiment named SR1 with a frequency 20 times faster than the real clock
 ```
 ./start_slurm.sh -w ..data/daint.20180101T010000_20180101T013000.trace \
-                 -r 0.1
+                 -r 0.05
                  -n SR1
 ```
 * output is:
@@ -133,7 +133,8 @@ Slurm is configured and ready:
 PARTITION AVAIL  TIMELIMIT   NODES(A/I/O/T)  NODELIST
 XXX YYY ZZZZ
 Start submitter and node controller... Submitter using no special option ...done.
-
+Replay tentative ending time is Mon Aug  6 12:03:59 CEST 2018
+Clock: njobs=583 start='2017-12-31 23:55:00', end='2018-01-02 00:01:25', duration=86785[s], rate=0.05000[s] for 1 replayed second
 ```
 
 * the result is written in directory containing all the logs and a workload file:
@@ -149,7 +150,7 @@ slurmd.log
 slurmdbd.log
 submitter.log
 ```
-the workload `replay.daint.20180101T010000_20170101T013000.trace` is created using `trace_builder_mysql` program in the same way the original workload was created.
+the workload `replay.daint.20180101T010000_20170101T013000.trace` is created using `trace_builder_mysql` program in the same way the original workload was created. Note that the experiment ends when the last job is completed which will be in that case around the 2nd of Feb.
 
 * use or modify a custom program to extract data and metrics of the workload
 ```
