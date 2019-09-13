@@ -15,7 +15,7 @@ daint_depend.txt      extractlog.py         slurm-17.02.9.tar.bz2 start_slurm.sh
 tools
 
 $ docker build -t mmxcscs/slurm-replay:maximem_slurm-17.02.9 \ 
-  --build-arg REPLAY_USER=maximem SLURM_VERSION=17.02.9 .
+  --build-arg REPLAY_USER=maximem --build-arg SLURM_VERSION=17.02.9 .
 ```
 
 Note about the container:
