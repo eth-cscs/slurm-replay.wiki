@@ -103,11 +103,11 @@ The obtained file `slurmdb_tbl_slurm-${SLURM_VERSION}.sql` should be placed in t
 * start the container by using:
 ```
 docker run --rm -it -v /my_dir/slurm-replay/data:/replayuser/data \
-           --volume /my_dir/slurm-replay/data/new_passwd:/etc/passwd \
-           --volume /my_dir/slurm-replay/data/new_group:/etc/group \
+           --volume /my_dir/slurm-replay/data/my_new_passwd:/etc/passwd \
+           --volume /my_dir/slurm-replay/data/my_new_group:/etc/group \
            cscs/slurm-replay:replayuser_slurm-17.02.9 /bin/bash
 ```
-where the in that case the replay user is `replayuser`, the data directory that contains the configuration is located at `/my_dir/slurm-replay/data` and the `passwd` and `group` files are `/my_dir/slurm-replay/data/new_passwd` and `/my_dir/slurm-replay/data/new_group`.
+where the in that case the replay user is `replayuser`, the data directory that contains the configuration is located at `/my_dir/slurm-replay/data` and the `passwd` and `group` files are `/my_dir/slurm-replay/data/my_new_passwd` and `/my_dir/slurm-replay/data/my_new_group`.
 
 Once the container has started you will get a shell inside the container.
 To start the replay you need to execute the script `start_replay.sh`:
