@@ -14,8 +14,7 @@ start_replay.sh       start_slurmdbd.sh     template.script       LICENSE       
 daint_depend.txt      extractlog.py         slurm-17.02.9.tar.bz2 start_slurm.sh        submitter
 tools
 
-$ docker build -t mmxcscs/slurm-replay:maximem_slurm-17.02.9 \ 
-  --build-arg REPLAY_USER=maximem --build-arg SLURM_VERSION=17.02.9 .
+$ docker build -t mmxcscs/slurm-replay:replayuser_slurm-17.02.9 --build-arg SLURM_VERSION=17.02.9 .
 ```
 
 Note about the container:
