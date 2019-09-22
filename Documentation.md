@@ -105,7 +105,7 @@ The obtained file `slurmdb_tbl_slurm-${SLURM_VERSION}.sql` should be placed in t
 docker run --rm -it -v /my_dir/slurm-replay/data:/replayuser/data \
            --volume /my_dir/slurm-replay/data/new_passwd:/etc/passwd \
            --volume /my_dir/slurm-replay/data/new_group:/etc/group \
-           cscs/slurm-replay:replayuser_slurm-17.02.9
+           cscs/slurm-replay:replayuser_slurm-17.02.9 /bin/bash
 ```
 where the in that case the replay user is `replayuser`, the data directory that contains the configuration is located at `/my_dir/slurm-replay/data` and the `passed` and `group` files are `/my_dir/slurm-replay/data/new_passwd` and `/my_dir/slurm-replay/data/new_group`.
 
