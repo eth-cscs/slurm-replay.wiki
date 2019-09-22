@@ -107,7 +107,7 @@ docker run --rm -it -v /my_dir/slurm-replay/data:/replayuser/data \
            --volume /my_dir/slurm-replay/data/new_group:/etc/group \
            cscs/slurm-replay:replayuser_slurm-17.02.9 /bin/bash
 ```
-where the in that case the replay user is `replayuser`, the data directory that contains the configuration is located at `/my_dir/slurm-replay/data` and the `passed` and `group` files are `/my_dir/slurm-replay/data/new_passwd` and `/my_dir/slurm-replay/data/new_group`.
+where the in that case the replay user is `replayuser`, the data directory that contains the configuration is located at `/my_dir/slurm-replay/data` and the `passwd` and `group` files are `/my_dir/slurm-replay/data/new_passwd` and `/my_dir/slurm-replay/data/new_group`.
 
 Once the container has started you will get a shell inside the container.
 To start the replay you need to execute the script `start_replay.sh`:
